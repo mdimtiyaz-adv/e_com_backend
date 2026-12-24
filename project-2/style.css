@@ -1,0 +1,447 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courgette&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Mr+De+Haviland&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik+Moonrocks&family=Space+Grotesk:wght@300..700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+:root {
+  /* font family */
+  --header-font: "Roboto", "Roboto Placeholder", sans-serif;
+  --primary-font: "Rubik Moonrocks", sans-serif;
+  --accent-font: "Mr De Haviland", "Mr De Haviland Placeholder", sans-serif;
+  --secondary-font: "Courgette", "Courgette Placeholder", sans-serif;
+  --supporting-font: sans-serif;
+  --normal-font: "Bebas Neue", "Bebas Neue Placeholder", sans-serif;
+  /* font-weight */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --deep-font: 800;
+  --very-bold: 900;
+  /* font-size */
+  --pre-font: 0.75rem;
+  --small-font: 1rem;
+  --medium-font: 1.5rem;
+  --semiBig-font: 5rem;
+  --mini-big: 2.125rem;
+  --circle-font: 1.125rem;
+  --landing-font: 12rem;
+  --big-font: 17.5rem;
+  /* colors */
+  --color-bg: #4c280b;
+  --color-nav: #0a0a0a;
+  --color-white: rgb(255, 255, 255);
+  --color-text: rgb(255, 225, 2);
+  --color-dark: rgb(18, 17, 17);
+  --color-heading: rgb(212, 53, 57);
+  --color-black: #d43539;
+  --color-last: #b42c21;
+  --color-smoke: #efeee9;
+  --color-para: rgb(99, 99, 99);
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 3rem;
+  --space-xl: 6rem;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 32px;
+}
+
+/* reusable */
+h1,
+h2 {
+  font-family: var(--primary-font);
+}
+
+p,
+h3,
+a,
+li,
+label,
+input {
+  font-family: var(--header-font);
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  font-size: var(--small-font);
+  font-weight: var(--font-medium);
+  letter-spacing: 0.5px;
+  line-height: 19.2px;
+  color: var(--color-smoke);
+}
+
+/* layout */
+
+.section-header {
+  width: 100%;
+  height: 9vh;
+  background-color: var(--color-nav);
+  padding: 0.5rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+}
+
+.nav-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  height: 100%;
+  width: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-logo img {
+  object-fit: contain;
+  height: 100%;
+  width: auto;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-inline-end: 5rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  a {
+    position: relative;
+  }
+
+  a::after {
+    content: "";
+    height: 0.14rem;
+    width: 0;
+    background-color: var(--color-white);
+    position: absolute;
+    bottom: -3px;
+    display: block;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  a:hover::after {
+    width: 100%;
+  }
+}
+
+.hero {
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--color-bg);
+  padding: 0.5rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-section {
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.image-section .image {
+  height: 100%;
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1300;
+}
+
+.image img {
+  object-fit: contain;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 13%;
+  transform-style: preserve-3d;
+  transform: rotateY(45deg) rotateX(5deg);
+}
+
+
+
+.landing-text h3 {
+  top: 18%;
+  left: 37%;
+  z-index: 999;
+  position: absolute;
+  font-size: var(--big-font);
+  font-family: var(--accent-font);
+  font-weight: var(--font-normal);
+  line-height: 360px;
+  color: var(--color-text);
+}
+
+.landing-text h1 {
+  font-size: var(--landing-font);
+  position: absolute;
+  left: 2%;
+  line-height: 340px;
+  font-family: var(--primary-font);
+  color: var(--color-white);
+  font-weight: var(--font-medium);
+}
+
+/* popular section */
+.section-popular {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--color-smoke);
+  z-index: 10000;
+  position: relative;
+}
+
+.section-circle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section-circle svg {
+  height: 15vw;
+  width: 15vw;
+  background-color: hsl(53, 100%, 50%);
+  position: absolute;
+  top: -16%;
+  border-radius: 50%;
+  animation: scroll 4.3s linear infinite;
+}
+
+@keyframes scroll {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.section-items {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.section-info {
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  height: 35%;
+  width: 100%;
+}
+
+.subtitle {
+  font-family: var(--secondary-font);
+  color: var(--color-heading);
+  font-size: var(--mini-big);
+  font-weight: var(--font-normal);
+  position: relative;
+}
+
+.sectitle {
+  font-size: var(--semiBig-font);
+  font-weight: var(--font-normal);
+  font-family: var(--primary-font);
+  line-height: var(--space-lg);
+  letter-spacing: 1.2px;
+}
+
+.para {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.para p {
+  font-size: var(--small-font);
+
+  width: 55vw;
+  text-align: center;
+  line-height: var(--space-md);
+  color: var(--color-para);
+  font-weight: var(--font-medium);
+}
+
+.section-info .leaf-3 {
+  height: 40px;
+  width: 40px;
+  position: absolute;
+  left: 39%;
+}
+
+.section-info .leaf-4 {
+  height: 40px;
+  width: 40px;
+  position: absolute;
+  left: 58%;
+}
+
+.section-dishes {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.dishes {
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  align-items: center;
+}
+
+.dishes img {
+  height: 80%;
+  object-fit: contain;
+  width: 90%;
+}
+
+.dishes-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.2rem;
+}
+
+.dishes-info h3 {
+  font-size: var(--medium-font);
+  font-weight: var(--font-normal);
+  font-family: var(--normal-font);
+}
+
+.dishes-info span {
+  color: var(--color-black);
+  font-family: var(--normal-font);
+}
+
+.dishes-info p {
+  color: var(--color-para);
+  font-family: var(--header-font);
+  font-size: var(--small-font);
+  line-height: 19.2px;
+  font-weight: var(--font-medium);
+}
+
+.title {
+  position: relative;
+  text-align: center;
+  perspective: 1400;
+}
+
+.title .apple {
+  position: absolute;
+  height: 65px;
+  width: 65px;
+  left: 70%;
+  top: 30%;
+  z-index: 999;
+}
+
+.title .leaf {
+  position: absolute;
+  height: 115px;
+  width: 115px;
+  z-index: 999;
+  left: 25%;
+  top: -130%;
+  transform-style: preserve-3d;
+  transform: rotateY(-180deg) rotateX(5deg);
+}
+
+.section-resturant {
+  height: 140vh;
+  width: 100%;
+  background-color: var(--color-smoke);
+  overflow-y: hidden;
+
+}
+
+.section-resturant .section-items {
+  height: 100%;
+}
+
+.section-resturant .section-info h3 {
+  position: relative;
+}
+
+.section-resturant .section-info .leaf-3 {
+  position: absolute;
+  left: 36.5%;
+}
+
+.section-resturant .section-info .leaf-4 {
+  position: absolute;
+  left: 60.5%;
+}
+
+.section-resturant .section-items {
+  overflow: hidden;
+}
+
+.res-image {
+  height: 60%;
+  width: 65%;
+}
+
+.res-image img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 5%;
+}
