@@ -1,0 +1,199 @@
+.formCard {
+  background-color: var(--color-cream-pure);
+  border: 1px solid var(--color-ivory-border);
+  border-radius: 4px;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  box-shadow: 0 22px 46px -30px rgba(26, 22, 19, 0.25);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.fullSpan {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-charcoal);
+}
+
+.required {
+  color: var(--color-ember);
+  margin-left: 0.2rem;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 0.88rem 1rem;
+  background-color: var(--color-cream);
+  border: 1.5px solid rgba(26, 22, 19, 0.18);
+  border-radius: 3px;
+  font-size: 0.95rem;
+  color: var(--color-charcoal);
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-ember);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(200, 95, 44, 0.12);
+}
+
+.inputError {
+  border-color: #b42318;
+  background-color: rgba(180, 35, 24, 0.03);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.errorText {
+  font-size: 0.79rem;
+  font-weight: 500;
+  color: #b42318;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.demoCallout {
+  margin-top: 1.75rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--color-gold);
+  background-color: var(--color-ivory-soft);
+  border-radius: 0 3px 3px 0;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--color-text-muted-light);
+}
+
+.demoCallout strong {
+  color: var(--color-charcoal);
+}
+
+.codeInline {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+  background: rgba(26, 22, 19, 0.08);
+  padding: 0.1rem 0.35rem;
+  border-radius: 2px;
+}
+
+.submitRow {
+  margin-top: 1.75rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.spinner {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Success Panel */
+.successCard {
+  background-color: var(--color-charcoal);
+  color: var(--color-cream);
+  padding: clamp(2rem, 4.5vw, 3.5rem);
+  border: 1px solid rgba(212, 176, 115, 0.38);
+  border-radius: 4px;
+  animation: heroFadeUp 0.6s var(--ease-spring);
+}
+
+.successIcon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-ember);
+  color: var(--color-ember);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.successTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+}
+
+.successLead {
+  margin-top: 0.85rem;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: rgba(250, 244, 232, 0.85);
+  max-width: 56ch;
+}
+
+.summaryBox {
+  margin-top: 1.75rem;
+  padding: 1.5rem;
+  background-color: var(--color-charcoal-elevated);
+  border: 1px solid var(--color-charcoal-border);
+  border-radius: 3px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 2rem;
+}
+
+.summaryLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-bright);
+}
+
+.summaryValue {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  color: var(--color-cream);
+  margin-top: 0.2rem;
+  overflow-wrap: anywhere;
+}
+
+.apiNote {
+  margin-top: 1.5rem;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--color-grey);
+  border-left: 3px solid var(--color-ember);
+  padding-left: 1rem;
+}
+
+@media (max-width: 640px) {
+  .formGrid,
+  .summaryBox {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

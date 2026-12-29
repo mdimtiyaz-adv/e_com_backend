@@ -1,0 +1,173 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.98rem 2.1rem;
+  border: 1.5px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color var(--duration-base) var(--ease-editorial),
+    color var(--duration-base) var(--ease-editorial),
+    border-color var(--duration-base) var(--ease-editorial),
+    transform 0.28s var(--ease-spring),
+    box-shadow 0.35s ease;
+}
+
+/* Tactile light-sheen sweep on hover */
+.button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 252, 245, 0.28),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s var(--ease-editorial);
+  pointer-events: none;
+}
+
+.button:hover::before {
+  left: 140%;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary {
+  background-color: var(--color-ember);
+  color: var(--color-cream-pure);
+  border-color: var(--color-ember);
+  box-shadow: 0 6px 20px -8px rgba(200, 95, 44, 0.55);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--color-ember-dark);
+  border-color: var(--color-ember-dark);
+  box-shadow: 0 12px 28px -8px rgba(200, 95, 44, 0.65);
+}
+
+.dark {
+  background-color: var(--color-charcoal);
+  color: var(--color-cream);
+  border-color: var(--color-charcoal);
+}
+
+.dark:hover:not(:disabled) {
+  background-color: var(--color-ember);
+  border-color: var(--color-ember);
+}
+
+.outlineLight {
+  background-color: rgba(250, 244, 232, 0.06);
+  color: var(--color-cream);
+  border-color: rgba(250, 244, 232, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.outlineLight:hover:not(:disabled) {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  border-color: var(--color-cream);
+}
+
+.outlineDark {
+  background-color: transparent;
+  color: var(--color-charcoal);
+  border-color: rgba(26, 22, 19, 0.45);
+}
+
+.outlineDark:hover:not(:disabled) {
+  background-color: var(--color-charcoal);
+  color: var(--color-cream);
+  border-color: var(--color-charcoal);
+}
+
+.ghostLight {
+  background: transparent;
+  color: var(--color-cream);
+  padding: 0.45rem 0;
+  border: none;
+  border-bottom: 1.5px solid var(--color-gold-bright);
+  border-radius: 0;
+}
+
+.ghostLight::before {
+  display: none;
+}
+
+.ghostLight:hover {
+  color: var(--color-gold-bright);
+  transform: none;
+}
+
+.ghostDark {
+  background: transparent;
+  color: var(--color-charcoal);
+  padding: 0.45rem 0;
+  border: none;
+  border-bottom: 1.5px solid var(--color-ember);
+  border-radius: 0;
+}
+
+.ghostDark::before {
+  display: none;
+}
+
+.ghostDark:hover {
+  color: var(--color-ember);
+  transform: none;
+}
+
+.sm {
+  padding: 0.66rem 1.35rem;
+  font-size: 0.72rem;
+}
+
+.full {
+  width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.button:hover .icon {
+  transform: translateX(4px);
+}
+
+@media (max-width: 420px) {
+  .button {
+    padding: 0.88rem 1.35rem;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}

@@ -1,0 +1,283 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.filterBtn {
+  background: var(--color-cream-pure);
+  border: 1px solid var(--color-ivory-border);
+  border-radius: 2px;
+  color: var(--color-charcoal);
+  min-height: 42px;
+  padding: 0.62rem 1.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.filterBtn:hover {
+  border-color: var(--color-ember);
+  color: var(--color-ember);
+  transform: translateY(-1px);
+}
+
+.filterActive {
+  background-color: var(--color-charcoal);
+  border-color: var(--color-charcoal);
+  color: var(--color-cream);
+}
+
+.filterActive:hover {
+  color: var(--color-cream);
+  border-color: var(--color-charcoal);
+}
+
+/* Editorial responsive grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  background-color: var(--color-charcoal-elevated);
+  cursor: pointer;
+  text-align: left;
+}
+
+.tilePortrait {
+  aspect-ratio: 4 / 3;
+}
+
+.tileWide {
+  grid-column: span 2;
+  aspect-ratio: 16 / 9;
+}
+
+.tileImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s var(--ease-editorial);
+}
+
+.tileOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(17, 17, 16, 0.86) 0%,
+    rgba(17, 17, 16, 0.12) 55%,
+    transparent 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.35rem;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-editorial);
+}
+
+.tile:hover .tileImg,
+.tile:focus-visible .tileImg {
+  transform: scale(1.06);
+}
+
+.tile:hover .tileOverlay,
+.tile:focus-visible .tileOverlay {
+  opacity: 1;
+}
+
+.tileCat {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.tileCaption {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--color-ivory);
+  margin-top: 0.25rem;
+}
+
+.zoomHint {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(17, 17, 16, 0.65);
+  border: 1px solid rgba(245, 240, 232, 0.35);
+  color: var(--color-ivory);
+}
+
+/* Lightbox Modal */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(12, 12, 11, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightboxTop {
+  position: absolute;
+  top: 1.25rem;
+  left: 0;
+  right: 0;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-ivory);
+}
+
+.counter {
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.iconBtn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(245, 240, 232, 0.28);
+  background: rgba(23, 23, 23, 0.6);
+  color: var(--color-ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.iconBtn:hover {
+  border-color: var(--color-ember);
+  background-color: var(--color-ember);
+}
+
+.lightboxStage {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-block: 3rem 1.25rem;
+}
+
+.lightboxImg {
+  max-height: 70vh;
+  max-width: min(88vw, 960px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid rgba(245, 240, 232, 0.12);
+}
+
+.navPrev,
+.navNext {
+  flex-shrink: 0;
+}
+
+.lightboxMeta {
+  text-align: center;
+  color: var(--color-ivory);
+  max-width: 64ch;
+}
+
+.lbCat {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.lbCaption {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tileWide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tileWide {
+    grid-column: span 1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .tileOverlay {
+    opacity: 1;
+  }
+
+  .lightboxStage {
+    flex-direction: column;
+    gap: 1rem;
+    margin-block: 3.5rem 0.75rem;
+  }
+
+  .lightboxImg {
+    max-height: 58vh;
+    max-width: 92vw;
+  }
+
+  .navPrev,
+  .navNext {
+    position: static;
+  }
+
+  .lightboxMeta {
+    margin-top: 0.5rem;
+  }
+}

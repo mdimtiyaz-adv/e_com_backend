@@ -1,0 +1,74 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.sideCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.infoCard {
+  background-color: var(--color-cream-pure);
+  border: 1px solid var(--color-ivory-border);
+  border-radius: 4px;
+  padding: 1.75rem;
+  box-shadow: 0 14px 28px -22px rgba(26, 22, 19, 0.22);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.icon {
+  color: var(--color-ember);
+  flex-shrink: 0;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+}
+
+.cardText {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--color-text-muted-light);
+}
+
+.hoursList {
+  display: flex;
+  flex-direction: column;
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.86rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--color-ivory-border);
+}
+
+.hoursRow:last-child {
+  border-bottom: none;
+}
+
+.hoursTime {
+  color: var(--color-text-muted-light);
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

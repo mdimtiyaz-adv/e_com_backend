@@ -1,0 +1,171 @@
+.footer {
+  background-color: var(--color-charcoal-deep);
+  color: var(--color-ivory);
+  border-top: 1px solid rgba(182, 154, 112, 0.22);
+  padding-top: clamp(4rem, 7vw, 6.5rem);
+  padding-bottom: 2.5rem;
+}
+
+.topGrid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--color-charcoal-border);
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.brandTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+}
+
+.brandIcon {
+  color: var(--color-ember);
+}
+
+.brandDesc {
+  color: var(--color-grey);
+  font-size: 0.92rem;
+  line-height: 1.75;
+  max-width: 34ch;
+}
+
+.socialRow {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.socialLink {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--color-charcoal-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ivory);
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.socialLink:hover {
+  border-color: var(--color-ember);
+  background-color: var(--color-ember);
+  color: var(--color-ivory);
+}
+
+.colHeading {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 1.35rem;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+}
+
+.footerLink {
+  font-size: 0.9rem;
+  color: rgba(245, 240, 232, 0.78);
+  transition: color 0.25s ease, transform 0.25s ease;
+  display: inline-block;
+}
+
+.footerLink:hover {
+  color: var(--color-ember);
+  transform: translateX(3px);
+}
+
+.hoursItem {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  font-size: 0.85rem;
+  color: rgba(245, 240, 232, 0.78);
+  padding-block: 0.45rem;
+  border-bottom: 1px solid rgba(245, 240, 232, 0.06);
+}
+
+.hoursDays {
+  color: var(--color-grey);
+}
+
+.contactItem {
+  font-size: 0.9rem;
+  color: rgba(245, 240, 232, 0.8);
+  line-height: 1.65;
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.contactLink {
+  border-bottom: 1px solid rgba(182, 154, 112, 0.35);
+  padding-bottom: 1px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.contactLink:hover {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 2rem;
+  font-size: 0.78rem;
+  color: var(--color-grey);
+}
+
+.demoBanner {
+  font-size: 0.76rem;
+  color: rgba(182, 154, 112, 0.88);
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 1024px) {
+  .topGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .topGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .bottomBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .hoursItem {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+}
