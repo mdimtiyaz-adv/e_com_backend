@@ -20,6 +20,8 @@ export type Product = {
 const image = (id: string, width = 1200) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=86`;
 
+export const FALLBACK_PRODUCT_IMAGE = image("photo-1617038220319-276d3cfab638");
+
 const galleries = (first: string, second: string, third: string) => [
   image(first),
   image(second),
