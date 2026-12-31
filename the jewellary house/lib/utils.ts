@@ -1,0 +1,3 @@
+export const formatPrice = (price: number) => `$${price.toLocaleString("en-US")}`;
+
+export const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
