@@ -1,0 +1,2 @@
+import Link from 'next/link';import { ArrowUpRight } from 'lucide-react';
+export default function NotFound(){return <main className="not-found"><div className="container"><div className="eyebrow">404 / Lost in the system</div><h1 style={{marginTop:24}}>THIS PAGE<br/><span style={{color:'var(--accent)'}}>MOVED ON.</span></h1><p>Let’s get you back to something useful.</p><Link className="button" href="/" style={{marginTop:10}}>Back to home <ArrowUpRight size={16}/></Link></div></main>}

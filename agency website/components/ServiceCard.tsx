@@ -1,0 +1,2 @@
+import Link from 'next/link';import { ArrowUpRight } from 'lucide-react';import { Icon } from './Icons';import type { Service } from '@/lib/data';
+export function ServiceCard({service}:{service:Service}){return <article className="service-card"><div><div className="mono number">{service.number}</div><div className="icon-wrap"><Icon name={service.icon}/></div><h3>{service.title}</h3><p>{service.short}</p></div><Link className="card-link" href={`/services/${service.slug}`}>Explore service <ArrowUpRight size={15}/></Link></article>}
