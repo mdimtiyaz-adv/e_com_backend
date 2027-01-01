@@ -82,5 +82,7 @@ export default function Services() {
 export const metadata = {
   title: "Services — Digital Strategy, Design & Technology",
   description:
-    "Explore NEXORA services across websites, software, AI automation, e-commerce and growth.",
+    "Explore Synthwave services across websites, software, AI automation, e-commerce and growth.",
 };
+
+

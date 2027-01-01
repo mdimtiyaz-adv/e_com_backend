@@ -26,7 +26,7 @@ export const industries = [
 ];
 
 export const faqs = [
-  ['What services does NEXORA offer?', 'We design and build websites, web applications, mobile apps, AI automations, e-commerce experiences, business software and growth systems.'],
+  ['What services does Synthwave offer?', 'We design and build websites, web applications, mobile apps, AI automations, e-commerce experiences, business software and growth systems.'],
   ['How does a project begin?', 'Every project starts with a focused conversation about your goals, audience, constraints and what success needs to look like.'],
   ['How long does a website take to build?', 'A focused website usually takes 1 to 2 weeks, depending on the scope, content readiness and feedback cycles.'],
   ['Do you build custom web applications?', 'Yes. We can help from product definition and UX through development, integrations, QA and launch.'],
@@ -44,3 +44,5 @@ export const insights = [
   { slug: 'seo-beyond-the-checklist', title: 'SEO beyond the checklist', category: 'SEO', readingTime: '7 min read', excerpt: 'A better search strategy starts with usefulness, structure and a clear point of view.' },
   { slug: 'software-that-gives-time-back', title: 'Software that gives time back', category: 'Business Technology', readingTime: '6 min read', excerpt: 'The best internal tools quietly remove the work nobody wanted to be doing.' }
 ];
+
+

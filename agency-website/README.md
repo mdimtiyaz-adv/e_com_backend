@@ -1,4 +1,4 @@
-# NEXORA
+# Synthwave
 
 Modern digital innovation and AI agency website built with Next.js, React, TypeScript, Framer Motion and Lucide React.
 
